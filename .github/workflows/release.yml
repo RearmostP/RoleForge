@@ -89,3 +89,18 @@ jobs:
             TAG="v$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')"
           fi
           gh release create "$TAG" dist/*.whl --repo "$GITHUB_REPOSITORY" --title "RoleForge $TAG" --notes-file docs/release-template.md --verify-tag
+
+  publish-pypi:
+    needs: build-wheels
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-wheel'
+          path: dist
+          merge-multiple: true
+
+      - name: Publish package to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
