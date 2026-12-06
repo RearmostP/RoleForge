@@ -4,11 +4,16 @@ build-backend = "maturin"
 
 [project]
 name = "roleforge-core"
+description = "A framework for independent, Role-specific languages in one .rfg source file"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dynamic = ["version"]
 dependencies = ["python-dotenv>=1,<2"]
-readme = "README.md"
-license = { file = "LICENSE" }
+
+[project.urls]
+Homepage = "https://github.com/RearmostP/RoleForge"
+Repository = "https://github.com/RearmostP/RoleForge"
 
 [tool.maturin]
 bindings = "pyo3"
