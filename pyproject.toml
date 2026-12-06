@@ -3,7 +3,7 @@ requires = ["maturin>=1.9,<2"]
 build-backend = "maturin"
 
 [project]
-name = "roleforge"
+name = "roleforge-core"
 requires-python = ">=3.10"
 dynamic = ["version"]
 dependencies = ["python-dotenv>=1,<2"]
